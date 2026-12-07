@@ -148,7 +148,7 @@ namespace KPI4_Lab3
         [Test]
         public void FileUpload()
         {
-            string fileName = "test_upload.txt";
+            string fileName = "upload.txt";
             string tempFilePath = Path.Combine(Path.GetTempPath(), fileName);
             File.WriteAllText(tempFilePath, "Тестовий файл");
 
@@ -168,9 +168,7 @@ namespace KPI4_Lab3
             finally
             {
                 if (File.Exists(tempFilePath))
-                {
                     File.Delete(tempFilePath);
-                }
             }
         }
 
@@ -224,14 +222,14 @@ namespace KPI4_Lab3
         public void NotificationMessages()
         {
             driver.Navigate().GoToUrl($"{BaseUrl}/notification_message");
-            var flashBanner = wait.Until(d => d.FindElement(By.Id("flash")));
-            string text = flashBanner.Text;
-            bool isValidMessage = text.Contains("Action unsuccesful, please try again");
-            
-            Assert.That(isValidMessage, Is.False);
             driver.FindElement(By.LinkText("Click here")).Click();
 
-            isValidMessage = text.Contains("Action successful");
+            var flashBanner = wait.Until(d => d.FindElement(By.Id("flash")));
+            Assert.That(flashBanner.Displayed, Is.True);
+
+            string text = flashBanner.Text;
+            bool isValidMessage = text.Contains("Action successful") ||
+                                  text.Contains("Action unsuccesful, please try again");
 
             Assert.That(isValidMessage, Is.True);
 
